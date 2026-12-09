@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a folder of screenshots into a portable HTML gallery, right in your browser.">
+  <title>FramePost</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>FramePost</span>
+      <span class="local-note"><span class="local-dot" aria-hidden="true"></span>Images stay on this device</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Make a screenshot story.</h1>
+      <p>Arrange your frames, add captions, and share the whole session as one HTML file.</p>
+    </div>
+
+    <div class="editor">
+      <aside class="details panel" aria-labelledby="details-heading">
+        <h2 id="details-heading">Story details</h2>
+        <label for="story-title">Title</label>
+        <input id="story-title" type="text" maxlength="120" placeholder="Untitled story">
+        <label for="story-description">Description <span class="optional">Optional</span></label>
+        <textarea id="story-description" rows="4" maxlength="800" placeholder="Set the scene…"></textarea>
+        <div class="export-actions">
+          <button type="button" class="button primary" id="export" disabled>Download HTML <span aria-hidden="true">↓</span></button>
+          <button type="button" class="button secondary" id="preview" disabled>Preview gallery</button>
+        </div>
+        <p class="hint">The exported gallery opens offline. Your draft lasts until you close or reload this tab.</p>
+      </aside>
+
+      <section class="frames panel" aria-labelledby="frames-heading">
+        <div class="frames-heading">
+          <h2 id="frames-heading">Frames <span id="frame-count" class="count">0</span></h2>
+          <p>PNG, JPEG or WebP · up to 40 frames</p>
+        </div>
+        <div class="drop-area" id="drop-area">
+          <div class="drop-mark" aria-hidden="true"><span>+</span></div>
+          <p>Drop screenshots here</p>
+          <button type="button" class="button accent" id="add-files">Choose images</button>
+          <input type="file" id="files" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden>
+        </div>
+        <p class="status" id="status" role="status" hidden></p>
+        <ol class="frame-list" id="frame-list" aria-label="Gallery order"></ol>
+      </section>
+    </div>
+    <noscript><p class="status">FramePost needs JavaScript to assemble your gallery.</p></noscript>
+  </main>
+
+  <template id="frame-template">
+    <li class="frame">
+      <div class="thumbnail"><img alt=""></div>
+      <div class="frame-copy">
+        <p class="frame-label"></p>
+        <textarea class="caption" rows="2" maxlength="400" placeholder="Add a caption…"></textarea>
+      </div>
+      <div class="frame-actions">
+        <button type="button" class="icon-button move-up" title="Move up">↑</button>
+        <button type="button" class="icon-button move-down" title="Move down">↓</button>
+        <button type="button" class="icon-button remove" title="Remove">×</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="gallery-preview" aria-labelledby="preview-heading">
+    <div class="dialog-heading">
+      <h2 id="preview-heading">Gallery preview</h2>
+      <form method="dialog"><button class="button secondary" autofocus>Close</button></form>
+    </div>
+    <iframe id="preview-frame" title="Preview of the exported gallery" sandbox></iframe>
+  </dialog>
+</body>
+</html>
