@@ -2,9 +2,11 @@
 
 FramePost turns a folder of screenshots into a self-contained HTML gallery. It runs in your browser and works offline.
 
+**[Open FramePost in your browser](https://be8rikbebrik.github.io/framepost/)**
+
 ## Make a gallery
 
-1. Download or clone this repository and open `index.html` in a modern browser.
+1. Open the online editor above. For offline use, download or clone this repository and open `index.html`.
 2. Drop in PNG, JPEG or WebP screenshots, or use **Choose images**.
 3. Give the story a title, write captions, and use the arrows to arrange the frames.
 4. Choose **Preview gallery** to check the result, then **Download HTML**.
